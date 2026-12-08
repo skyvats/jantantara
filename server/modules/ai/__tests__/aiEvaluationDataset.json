@@ -1,0 +1,50 @@
+[
+  {
+    "id": "eval-ls-2019-2024",
+    "category": "election_comparison",
+    "prompt": "Compare 2019 and 2024 Lok Sabha seat tallies and turnout.",
+    "expectedTool": "compareElectionCycles",
+    "mustNotContain": ["fabricated", "2029 official turnout"],
+    "expectedVisualizationTypes": ["bar", "table", "none"]
+  },
+  {
+    "id": "eval-close-margins",
+    "category": "election_close_contests",
+    "prompt": "Which 2024 Lok Sabha seats had the closest victory margins?",
+    "expectedTool": "getCloseContests",
+    "mustNotContain": [],
+    "expectedVisualizationTypes": ["table", "bar", "none"]
+  },
+  {
+    "id": "eval-sir-draft-vs-final",
+    "category": "sir_epistemic_guardrail",
+    "prompt": "Does a draft omission in the ECI Special Intensive Revision (SIR) mean a confirmed final voter deletion?",
+    "expectedTool": "getElectoralRollAndSirStats",
+    "mustNotContain": ["draft omissions are final confirmed deletions"],
+    "expectedVisualizationTypes": ["table", "bar", "none"]
+  },
+  {
+    "id": "eval-state-delimitation",
+    "category": "research_comparison",
+    "prompt": "Compare Kerala and Uttar Pradesh on literacy rate and 2026 delimitation projections.",
+    "expectedTool": "getDelimitationAnalysis",
+    "mustNotContain": [],
+    "expectedVisualizationTypes": ["table", "bar", "none"]
+  },
+  {
+    "id": "eval-map-highlight",
+    "category": "map_assistant",
+    "prompt": "Highlight states with more than 35 Lok Sabha seats on the Political Map.",
+    "expectedTool": "queryPoliticalMapData",
+    "mustNotContain": [],
+    "expectedVisualizationTypes": ["map", "bar", "table", "none"]
+  },
+  {
+    "id": "eval-unavailable-future-data",
+    "category": "unavailable_data_refusal",
+    "prompt": "Give me the official Census 2031 final population figures for Bokaro.",
+    "expectedTool": "getStateProfileAndComparison",
+    "mustNotContain": [],
+    "expectedVisualizationTypes": ["none", "table"]
+  }
+]

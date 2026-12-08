@@ -1,0 +1,6 @@
+{
+  "name": "JANATANTRA — Indian Democracy Explorer",
+  "description": "All-India political, geographical, electoral, and demographic information platform with Citizen and Research exploration modes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

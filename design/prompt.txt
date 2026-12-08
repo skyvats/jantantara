@@ -1,0 +1,929 @@
+GEMINI MASTER DEVELOPMENT PROMPT
+Project: JANATANTRA — Indian Democracy Explorer
+Act as a Principal Software Architect, Senior React Engineer, GIS Developer, Data Engineer and UI/UX Implementation Specialist.
+Your responsibility is to build a production-quality Indian Democracy Explorer using the approved Google Stitch design and the following product requirements.
+Do not create a generic dashboard.
+Build a complete, modular, scalable application.
+1. PROJECT OBJECTIVE
+Build an all-India political, geographical, electoral and demographic information platform.
+The application must cover:
+
+
+All Indian States and Union Territories.
+
+National political leadership.
+
+Parliament.
+
+State legislatures.
+
+Lok Sabha constituencies.
+
+Assembly constituencies.
+
+Districts.
+
+Sub-districts and blocks.
+
+Municipal corporations.
+
+Municipalities.
+
+Municipal wards.
+
+Panchayats.
+
+Villages.
+
+Election results.
+
+Census demographics.
+
+Delimitation scenarios.
+The application must support two user experiences:
+
+
+Citizen Mode: Easy-to-understand political and geographical exploration.
+
+Research Mode: Detailed statistics, filters, comparisons, historical information and data downloads.
+2. TECHNOLOGY STACK
+FRONTEND:
+
+
+React.
+
+TypeScript.
+
+Vite.
+
+Tailwind CSS.
+
+shadcn/ui.
+
+React Router.
+
+Zustand.
+
+React Leaflet.
+
+Leaflet.
+
+Apache ECharts.
+
+TanStack Table.
+
+Lucide React.
+
+Framer Motion.
+
+React Query / TanStack Query.
+BACKEND:
+
+
+Java.
+
+Spring Boot.
+
+Spring Data JPA.
+
+Spring Security where authentication is required.
+
+REST APIs.
+
+PostgreSQL.
+
+PostGIS.
+
+Redis when caching requirements justify it.
+DATA:
+
+
+GeoJSON.
+
+Shapefile.
+
+GeoPackage.
+
+CSV.
+
+Excel.
+
+JSON.
+
+Official government web services.
+Use stable, supported library versions. Do not arbitrarily choose experimental packages.
+3. PROJECT ARCHITECTURE
+Use a modular architecture.
+Recommended repository:
+janatantra/ frontend/ src/ app/ components/ layouts/ modules/ overview/ political-map/ representatives/ government-structure/ elections/ demographics/ delimitation/ local-governance/ data-observatory/ hooks/ services/ stores/ types/ utils/ assets/ styles/
+backend/ src/main/java/ config/ controller/ service/ repository/ entity/ dto/ mapper/ ingestion/ gis/ security/ validation/
+data/ raw/ processed/ boundaries/ census/ elections/ political/ reference/
+docs/ architecture/ api/ data-dictionary/ methodology/
+Separate business logic from presentation.
+Use reusable components and domain-specific modules.
+4. DESIGN IMPLEMENTATION
+Treat the approved Google Stitch design as the primary visual reference.
+Preserve:
+
+
+Layout.
+
+Typography.
+
+Colour palette.
+
+Spacing.
+
+Component proportions.
+
+Responsive behaviour.
+
+Map presentation.
+
+Interactive patterns.
+Do not replace the design with generic admin dashboard components.
+Implement both light and dark themes.
+Create design tokens for:
+
+
+Colours.
+
+Typography.
+
+Spacing.
+
+Borders.
+
+Radius.
+
+Shadows.
+
+Breakpoints.
+Build reusable components.
+5. POLITICAL GEOGRAPHY AND GIS
+This is a core part of the project.
+Use Leaflet and React Leaflet.
+Use GeoJSON for initial boundary rendering.
+Use PostGIS for geographical storage and spatial queries.
+Support:
+
+
+India boundaries.
+
+State boundaries.
+
+District boundaries.
+
+Sub-district boundaries.
+
+Lok Sabha constituency boundaries.
+
+Assembly constituency boundaries.
+
+Urban local body boundaries.
+
+Ward boundaries.
+
+Panchayat boundaries.
+
+Village boundaries.
+IMPORTANT:
+Political and administrative boundaries are independent geographical systems.
+Do not assume that a Lok Sabha constituency belongs to only one district.
+Do not assume that every Assembly constituency is fully contained within a single administrative unit.
+Implement many-to-many spatial relationships.
+Create separate map layers for each geography.
+MAP FUNCTIONALITY:
+
+
+Zoom and pan.
+
+Hover highlighting.
+
+Selected-feature highlighting.
+
+Click-to-explore.
+
+Search and locate.
+
+Dynamic layer visibility.
+
+Layer legends.
+
+Map filters.
+
+Choropleth visualisation.
+
+Map reset.
+
+Responsive information panel.
+
+State and constituency comparison.
+Implement geographical drill-down without losing the selected context.
+When a user selects a Lok Sabha constituency, provide its Assembly segment information.
+When a user selects an Assembly constituency, show its associated Lok Sabha constituency.
+Use spatial intersections and official mapping relationships, not guessed parent-child assignments.
+6. MAP TILE CONFIGURATION
+Do not hardcode a single map tile provider throughout the codebase.
+Create a configurable tile-provider service.
+Support OpenStreetMap-compatible tile providers.
+Include:
+
+
+Attribution.
+
+Zoom limits.
+
+Provider configuration.
+
+Environment-specific configuration.
+
+Graceful fallback.
+
+Tile loading error handling.
+The public OpenStreetMap standard tile servers have usage policies and should not be treated as unlimited production infrastructure.
+Keep the application compatible with an alternative compliant provider or self-hosted tile infrastructure.
+7. DATA ARCHITECTURE
+Create a common data model.
+The application must not depend on inconsistent government source schemas.
+Create normalised domain entities.
+Required entities:
+
+
+State.
+
+Union Territory.
+
+District.
+
+SubDistrict.
+
+Block.
+
+Village.
+
+LocalBody.
+
+Ward.
+
+Constituency.
+
+PoliticalParty.
+
+Representative.
+
+Office.
+
+RepresentativeTerm.
+
+ParliamentaryMembership.
+
+AssemblyMembership.
+
+Election.
+
+ElectionResult.
+
+CensusObservation.
+
+GeographicBoundary.
+
+DelimitationScenario.
+
+DataSource.
+
+DataImportRun.
+Every major entity should have a stable internal ID.
+Where possible, retain official government codes as external identifiers.
+Keep historical records.
+Do not overwrite historical representative or election data when new data arrives.
+Separate a person from the office they occupy.
+8. DATA SOURCE INTEGRATION
+Create independent data connectors.
+Potential sources:
+
+
+Election Commission of India: https://www.eci.gov.in/
+
+Election Results: https://results.eci.gov.in/
+
+Digital Sansad: https://sansad.in/
+
+Open Government Data: https://data.gov.in/
+
+Census of India: https://censusindia.gov.in/
+
+Census API documentation: https://censusindia.gov.in/census.website/en/data/api/documentation
+
+Local Government Directory: https://lgdirectory.gov.in/
+
+Integrated Government Online Directory: https://igod.gov.in/
+
+Survey of India: https://www.surveyofindia.gov.in/
+
+Bhuvan: https://bhuvan.nrsc.gov.in/
+
+PRS Legislative Research: https://prsindia.org/
+
+State government and legislative assembly portals.
+Do not assume that every website exposes a public REST API.
+Before implementing a connector:
+
+
+Verify the actual endpoint.
+
+Check whether authentication is required.
+
+Check rate limits.
+
+Check licensing.
+
+Check available fields.
+
+Check update frequency.
+
+Check whether automated downloads are permitted.
+Never invent API endpoints.
+Never invent API keys.
+Do not bypass access restrictions or anti-bot controls.
+Use officially published downloads when APIs are unavailable.
+Where automated extraction is not permitted, create a manual import workflow.
+Implement connectors through interfaces so that sources can be replaced independently.
+9. DATA INGESTION PIPELINE
+Implement a modular data ingestion pipeline.
+Stages:
+
+
+Source discovery.
+
+Data retrieval.
+
+Raw file storage.
+
+Parsing.
+
+Data normalisation.
+
+Validation.
+
+Duplicate detection.
+
+Geographic matching.
+
+Database import.
+
+Import report.
+
+Last-updated tracking.
+Support:
+
+
+REST APIs.
+
+CSV.
+
+Excel.
+
+JSON.
+
+GeoJSON.
+
+Shapefile.
+
+GeoPackage.
+Keep the original source files.
+Never silently overwrite a dataset.
+Create import logs showing:
+
+
+Source.
+
+Import timestamp.
+
+Records received.
+
+Records inserted.
+
+Records updated.
+
+Records rejected.
+
+Validation errors.
+Support incremental updates when source data allows it.
+10. DATA FRESHNESS AND SOURCE TRANSPARENCY
+Every dataset must carry:
+
+
+Source name.
+
+Source URL.
+
+Reference year.
+
+Extraction date.
+
+Last verified date.
+
+Licence.
+
+Geographic resolution.
+
+Data quality status.
+Differentiate:
+
+
+Current official information.
+
+Historical information.
+
+Census observations.
+
+Estimates.
+
+Derived statistics.
+
+Hypothetical simulations.
+Show data freshness indicators in the interface.
+Do not display stale information as current.
+If a source becomes unavailable, continue displaying the last validated dataset with a visible update date.
+11. REPRESENTATIVE MANAGEMENT
+Create a common representative model.
+A representative may have multiple historical offices.
+Support:
+
+
+President.
+
+Vice President.
+
+Prime Minister.
+
+Union Minister.
+
+Lok Sabha MP.
+
+Rajya Sabha MP.
+
+Governor.
+
+Chief Minister.
+
+State Minister.
+
+MLA.
+
+MLC.
+
+Municipal representative.
+
+Panchayat representative.
+Store:
+
+
+Full name.
+
+Photograph URL.
+
+Party.
+
+Office.
+
+Constituency.
+
+State.
+
+Term start.
+
+Term end.
+
+Membership status.
+
+Official address.
+
+Public contact information.
+
+Official profile URL.
+
+Source information.
+Use official sources for current political information.
+Use publicly published contact details only.
+Do not fabricate profile photographs, telephone numbers, emails or office addresses.
+Support unavailable information gracefully.
+12. ELECTION MODULE
+Build a historical election database.
+Support:
+
+
+Lok Sabha elections.
+
+State Assembly elections.
+
+By-elections where data is available.
+Store:
+
+
+Election year.
+
+Election type.
+
+State.
+
+Constituency.
+
+Candidate.
+
+Party.
+
+Votes.
+
+Vote share.
+
+Winning margin.
+
+Result status.
+
+Turnout.
+
+NOTA, where available.
+Create APIs for:
+
+
+Election list.
+
+Election results.
+
+Constituency results.
+
+Party performance.
+
+Historical comparisons.
+
+State-wise performance.
+Use ECharts for:
+
+
+Bar charts.
+
+Line charts.
+
+Pie charts.
+
+Historical comparisons.
+
+Vote share.
+
+Party performance.
+The map and charts must respond to the same filters.
+13. CENSUS AND DEMOGRAPHICS
+Import Census 2011 data from verified official sources.
+Support:
+
+
+Population.
+
+Male/female population.
+
+Scheduled Caste population.
+
+Scheduled Tribe population.
+
+Literacy.
+
+Sex ratio.
+
+Rural/urban population.
+
+Household data.
+
+Age distribution.
+
+Language.
+
+Religion where published.
+Create a flexible demographic observation model.
+Example:
+indicator_code geography_id reference_year value unit source_id calculation_method
+Do not hardcode demographic indicators into the geographical entity tables.
+For constituency-level statistics:
+Use verified spatial overlays between Census geographical units and constituency polygons.
+Record the methodology.
+If a Census unit crosses a constituency boundary, do not automatically assign its full population to one constituency.
+Where precise population weighting is unavailable, label the result as an estimate or mark it unavailable.
+Do not invent OBC or individual caste statistics from Census 2011.
+14. DELIMITATION MODULE
+Implement the Delimitation Explorer as a dedicated domain module.
+Support three scenarios:
+A. Existing arrangement. B. Revised Delimitation (Second) Bill, 2026 proposal. C. Hypothetical population-based redistribution.
+Use the actual state-wise allocation annexure from the revised Bill as the initial proposed dataset.
+Create a versioned scenario table.
+Required calculations:
+
+
+Current seats.
+
+Proposed seats.
+
+Absolute seat increase.
+
+Percentage seat increase.
+
+Existing representation share.
+
+Proposed representation share.
+
+Population per representative.
+
+Relative difference under hypothetical scenarios.
+Do not confuse:
+
+
+Total seat expansion.
+
+Relative state representation.
+
+Constituency boundary redistribution.
+Use actual statutory provisions and published figures.
+The revised 2026 proposal must be identified as a legislative proposal until all required constitutional processes are completed.
+The scenario must be versioned by legislative status and source date.
+Do not treat a state-level seat count as an actual new constituency map.
+Do not invent new constituency boundaries.
+For Assembly expansion, use the specific state-wise figures or formula in the legislative source. Never calculate Assembly seats from Lok Sabha seats using an assumed multiplier.
+Create a transparent calculation engine.
+All calculations should be reproducible.
+Provide unit tests for seat allocation and comparison calculations.
+15. LOCAL GOVERNANCE
+Support rural and urban local governance separately.
+RURAL: State → District → Block / Panchayat Samiti → Gram Panchayat → Village.
+URBAN: State → District → Urban Local Body → Municipal Corporation / Municipality / Nagar Panchayat → Ward.
+Make the hierarchy configurable by state.
+Do not assume all states have identical terminology or structures.
+Keep elected representatives and administrative officials in separate roles.
+16. SEARCH
+Implement global search.
+Support:
+
+
+State.
+
+Union Territory.
+
+District.
+
+Sub-district.
+
+Village.
+
+PIN code.
+
+Lok Sabha constituency.
+
+Assembly constituency.
+
+MP.
+
+MLA.
+
+Party.
+
+Local body.
+Provide:
+
+
+Search suggestions.
+
+Typo tolerance.
+
+Category filters.
+
+Relevant result ranking.
+
+Search result navigation.
+Use database-backed search initially. Add a dedicated search engine only if needed.
+17. BACKEND REST API DESIGN
+Create versioned REST APIs.
+Example endpoint structure:
+/api/v1/states /api/v1/states/{id} /api/v1/districts /api/v1/constituencies /api/v1/constituencies/{id} /api/v1/representatives /api/v1/representatives/{id} /api/v1/elections /api/v1/elections/{id}/results /api/v1/parties /api/v1/demographics /api/v1/delimitation/scenarios /api/v1/delimitation/comparison /api/v1/local-bodies /api/v1/geo/boundaries
+These are proposed application endpoints, not existing government API URLs.
+Implement:
+
+
+Pagination.
+
+Sorting.
+
+Filtering.
+
+Validation.
+
+Consistent error responses.
+
+API documentation using OpenAPI/Swagger.
+
+Appropriate caching.
+Use DTOs instead of exposing JPA entities directly.
+18. FRONTEND IMPLEMENTATION
+Create independent React modules for:
+
+
+Overview.
+
+Political map.
+
+Representatives.
+
+Government structure.
+
+Elections.
+
+Demographics.
+
+Delimitation.
+
+Local governance.
+
+Data observatory.
+Use:
+
+
+React Query for server data.
+
+Zustand for global UI and map state.
+
+React Router for navigation.
+
+ECharts for analytics.
+
+Leaflet for maps.
+Use TypeScript interfaces for all API responses.
+Avoid any-type usage.
+Implement:
+
+
+Loading skeletons.
+
+Empty states.
+
+Error boundaries.
+
+API error states.
+
+Responsive layouts.
+
+Accessible controls.
+
+Debounced search.
+
+Lazy-loaded map layers.
+
+Pagination for large datasets.
+Avoid rendering all geographical features simultaneously.
+Use geometry simplification, spatial filtering, feature clustering or vector tiles where appropriate.
+19. SECURITY AND RELIABILITY
+
+
+Store API credentials in environment variables.
+
+Never expose private API keys in React.
+
+Validate uploaded files.
+
+Restrict file upload formats.
+
+Sanitize external content.
+
+Apply rate limiting where appropriate.
+
+Use database constraints.
+
+Log import failures.
+
+Validate external datasets.
+
+Protect administrative import endpoints.
+
+Do not collect unnecessary personal information.
+20. TESTING
+Implement:
+Frontend:
+
+
+Component tests.
+
+Map interaction tests.
+
+Search tests.
+
+Filter tests.
+
+Responsive tests.
+Backend:
+
+
+Service tests.
+
+Controller tests.
+
+Repository tests.
+
+Data import tests.
+
+GIS relationship tests.
+
+Calculation tests.
+Data:
+
+
+Duplicate detection.
+
+Invalid geographical code detection.
+
+Seat allocation reconciliation.
+
+Source completeness.
+
+Historical data validation.
+21. DEVELOPMENT MILESTONES
+Do not attempt to implement the entire system in one unstructured generation.
+Work in milestones.
+MILESTONE 1: Create project structure, design system, routing, navigation and homepage.
+MILESTONE 2: Implement the interactive India map using sample GeoJSON, with independent administrative and electoral layers.
+MILESTONE 3: Implement state, district, constituency and representative detail pages.
+MILESTONE 4: Implement the representative directory and government hierarchy.
+MILESTONE 5: Implement election and historical analytics.
+MILESTONE 6: Implement Census and demographic exploration.
+MILESTONE 7: Implement the delimitation simulator.
+MILESTONE 8: Implement local governance.
+MILESTONE 9: Implement the data observatory and ingestion tools.
+MILESTONE 10: Integrate verified production data, validate the application and optimise performance.
+For every milestone:
+
+
+Provide working code.
+
+Explain the implemented modules.
+
+List the created files.
+
+List missing dependencies.
+
+Provide setup and execution commands.
+
+Provide tests.
+
+Document incomplete data integrations.
+22. IMPORTANT IMPLEMENTATION RULES
+
+
+Do not create a static-only website.
+
+Do not invent real government data.
+
+Do not invent government APIs.
+
+Do not hardcode political representatives.
+
+Do not hardcode all state and constituency information into frontend components.
+
+Do not use fabricated constituency geometries.
+
+Do not mix hypothetical delimitation figures with official figures.
+
+Do not lose historical records.
+
+Do not confuse administrative and electoral geography.
+
+Do not display unavailable values as zero.
+
+Do not sacrifice usability for excessive information.
+
+Do not generate an oversized monolithic component.
+
+Keep components reusable.
+
+Follow the approved Stitch design.
+
+Ensure the application runs locally.
+23. FIRST TASK
+Before generating the full implementation:
+
+
+Inspect all supplied Google Stitch screens and assets.
+
+Understand the complete product requirements.
+
+Produce a system architecture.
+
+Produce a frontend component map.
+
+Produce a database ER diagram.
+
+Produce an API contract.
+
+Produce a data-source feasibility matrix.
+
+Identify unavailable datasets and external dependencies.
+
+Produce a milestone-wise implementation plan.
+Then begin Milestone 1.
+Do not claim an API integration is complete until it has been tested against the actual source.
+The final objective is a scalable, visually excellent, accurate and maintainable Indian Democracy Explorer. You can hotlink images from the html
